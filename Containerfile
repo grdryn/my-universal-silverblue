@@ -1,4 +1,4 @@
-ARG FEDORA_VERSION=45@sha256:741d0e3ad4de733b7ef08225fbbf667eb07772d149ae41645da118332ca09373
+ARG FEDORA_VERSION=45@sha256:0b157a12caf09143362415352c0679db27f5fe9f33e6c518008ffeb4ab1c0837
 
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
