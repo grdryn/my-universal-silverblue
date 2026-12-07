@@ -34,6 +34,9 @@ dnf install -y \
 	tailscale \
 	virt-manager
 
+dnf copr enable -y quinnb/openshell-v015 && \
+    dnf install -y openshell
+
 # This is needed to allow nix to be installed/used
 # /var is writable at runtime on Silverblue/bootc, while /nix on the root
 # filesystem is read-only. Nix rejects symlinks for /nix, so we bind-mount
