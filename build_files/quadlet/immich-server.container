@@ -5,7 +5,7 @@ After=immich-postgres.container immich-redis.container
 RequiresMountsFor=/var/srv/immich/library
 
 [Container]
-Image=ghcr.io/immich-app/immich-server:v3@sha256:fc880c1bf665b4aab1e74c15e56ab871225989cd546536e6b77e771869af06bd
+Image=ghcr.io/immich-app/immich-server:v3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
 ContainerName=immich-server
 Pod=immich.pod
 StartWithPod=true
