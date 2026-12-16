@@ -1,0 +1,7 @@
+[Unit]
+Description=FreshRSS data volume
+
+[Volume]
+Device=/var/srv/freshrss/data
+Type=bind
+Options=bind

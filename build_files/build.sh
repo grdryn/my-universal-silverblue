@@ -126,6 +126,8 @@ install -D -m 0644 /ctx/etc/containers/systemd/pocket-id.env \
 install -D -m 0644 /ctx/etc/caddy/Caddyfile /etc/caddy/Caddyfile
 install -D -m 0644 /ctx/etc/caddy/sites/immich.caddy \
 	/etc/caddy/sites/immich.caddy
+install -D -m 0644 /ctx/etc/caddy/sites/freshrss.caddy \
+	/etc/caddy/sites/freshrss.caddy
 install -D -m 0644 /ctx/etc/caddy/sites/pocket-id.caddy \
 	/etc/caddy/sites/pocket-id.caddy
 install -D -m 0644 /ctx/etc/caddy/acme-cert.env /etc/caddy/acme-cert.env

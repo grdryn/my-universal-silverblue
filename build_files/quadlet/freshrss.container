@@ -1,0 +1,34 @@
+[Unit]
+Description=FreshRSS feed reader
+
+[Container]
+ContainerName=freshrss
+Image=docker.io/freshrss/freshrss@sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066
+Pull=missing
+
+PublishPort=17680:80
+
+NoNewPrivileges=true
+DropCapability=NET_RAW
+UserNS=auto
+
+Environment=TZ=Europe/Dublin
+Environment=CRON_MIN=3,33
+LogOpt=max-size=10m
+Volume=freshrss-data.volume:/var/www/FreshRSS/data:Z,U
+Volume=freshrss-extensions.volume:/var/www/FreshRSS/extensions:Z,U
+HealthCmd=php /var/www/FreshRSS/cli/health.php
+HealthInterval=30s
+HealthRetries=5
+HealthStartPeriod=30s
+HealthTimeout=10s
+Notify=healthy
+HealthOnFailure=kill
+
+[Service]
+Restart=always
+RestartSec=5s
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target
