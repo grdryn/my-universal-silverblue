@@ -1,0 +1,7 @@
+[Unit]
+Description=FreshRSS extensions volume
+
+[Volume]
+Device=/var/srv/freshrss/extensions
+Type=bind
+Options=bind

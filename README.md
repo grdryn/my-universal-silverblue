@@ -142,6 +142,7 @@ Editable defaults are installed in `/etc`:
 - `/etc/containers/systemd/pocket-id.env`
 - `/etc/caddy/Caddyfile`
 - `/etc/caddy/sites/immich.caddy`
+- `/etc/caddy/sites/freshrss.caddy`
 - `/etc/caddy/sites/pocket-id.caddy`
 - `/etc/caddy/acme-cert.env`
 
@@ -149,7 +150,7 @@ bootc performs a three-way merge of `/etc` on upgrades. A file that has been edi
 
 ### First-boot setup
 
-1. Replace the placeholder domains and email in `Caddyfile`, `sites/immich.caddy`, `sites/pocket-id.caddy`, and `acme-cert.env`. `acme-cert.env` issues one wildcard certificate (`*.example.com`), which covers every site block under `sites/`.
+1. Replace the placeholder domains and email in `Caddyfile`, `sites/immich.caddy`, `sites/freshrss.caddy`, `sites/pocket-id.caddy`, and `acme-cert.env`. `acme-cert.env` issues one wildcard certificate (`*.example.com`), which covers every site block under `sites/`.
 2. Create the Gandi PAT file:
    ```bash
    sudo install -m 600 /dev/null /etc/caddy/gandi-pat
@@ -163,7 +164,7 @@ bootc performs a three-way merge of `/etc` on upgrades. A file that has been edi
 4. Restart the services:
    ```bash
    sudo systemctl restart caddy-acme-certs-bootstrap.service
-   sudo systemctl restart caddy.service immich-pod.service pocket-id.service
+   sudo systemctl restart caddy.service immich-pod.service pocket-id.service freshrss.service
    ```
 
 The ACME bootstrap service runs before Caddy (`Requires=` in `caddy.container`) and creates the `caddy-cert` and `caddy-key` Podman secrets. `caddy-acme-certs.timer` renews them weekly. Caddy will not start until the placeholder configuration is replaced and the PAT file exists.
@@ -200,9 +201,9 @@ Once the workflow is done, you'll find the disk images either in your S3 bucket 
 
 This template comes with the necessary tooling to index your image on [artifacthub.io](https://artifacthub.io). Use the `artifacthub-repo.yml` file at the root to verify yourself as the publisher. This is important to you for a few reasons:
 
-- The value of artifacthub is it's one place for people to index their custom images, and since we depend on each other to learn, it helps grow the community. 
+- The value of artifacthub is it's one place for people to index their custom images, and since we depend on each other to learn, it helps grow the community.
 - You get to see your pet project listed with the other cool projects in Cloud Native.
-- Since the site puts your README front and center, it's a good way to learn how to write a good README, learn some marketing, finding your audience, etc. 
+- Since the site puts your README front and center, it's a good way to learn how to write a good README, learn some marketing, finding your audience, etc.
 
 [Discussion Thread](https://universal-blue.discourse.group/t/listing-your-custom-image-on-artifacthub/6446)
 
