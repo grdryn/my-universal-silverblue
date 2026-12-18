@@ -5,7 +5,7 @@ After=immich-postgres.container immich-redis.container
 RequiresMountsFor=/var/srv/immich/library
 
 [Container]
-Image=ghcr.io/immich-app/immich-server:v3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+Image=ghcr.io/immich-app/immich-server:v4@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
 ContainerName=immich-server
 Pod=immich.pod
 StartWithPod=true
@@ -13,6 +13,7 @@ CgroupsMode=enabled
 EnvironmentFile=/etc/containers/systemd/immich.env
 Secret=source=immich-db-password,type=env,target=DB_PASSWORD
 Volume=/var/srv/immich/library:/data:Z,U
+Volume=/var/cache/immich:/cache:Z,U
 Volume=/etc/localtime:/etc/localtime:ro
 HealthCmd=immich-healthcheck
 HealthInterval=30s
