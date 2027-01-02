@@ -3,7 +3,7 @@ Description=FreshRSS feed reader
 
 [Container]
 ContainerName=freshrss
-Image=docker.io/freshrss/freshrss@sha256:53369190b19f3df7a1eff4fbc950b32fb4adf38562869161ce4d6311c9d00c43
+Image=docker.io/freshrss/freshrss@sha256:0f4958b436721dc047920294ec950c63cd2930186619d29001cd688a35eacac2
 Pull=missing
 
 PublishPort=17680:80
